@@ -14,10 +14,18 @@ type ProductTileProps = {
 };
 
 export default function ProductTile({ product }: ProductTileProps) {
+
+  const handleClick = () => {
+    const productUrl = `https://www.facebook.com/marketplace/item/${product.id}`;
+    window.open(productUrl, "_blank");
+  }
+
   return (
     <article
       aria-labelledby={`product-title-${product.id}`}
       className="overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm dark:border-zinc-800 dark:bg-zinc-950"
+      style={{ cursor: "pointer" }}
+      onClick={handleClick}
     >
       <div className="relative aspect-square bg-zinc-100 dark:bg-zinc-900">
         {product.image_url ? (
